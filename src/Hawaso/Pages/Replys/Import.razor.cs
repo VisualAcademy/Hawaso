@@ -125,7 +125,6 @@ public partial class Import
 
             if (worksheetPart is null)
             {
-                StateHasChanged();
                 return;
             }
 
