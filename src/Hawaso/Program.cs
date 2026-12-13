@@ -63,7 +63,25 @@ using VisualAcademy.Models.Replys;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
+
+// Bootstrap a fresh LocalDB database before any service registration opens a SQL connection.
+// Keep production and remote SQL Server initialization unchanged.
+if (builder.Environment.IsDevelopment() &&
+    builder.Configuration.GetValue<bool>("Database:InitializeOnStartup"))
+{
+    var sqlConnectionString = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(connectionString);
+    if (sqlConnectionString.DataSource.StartsWith(@"(localdb)\", StringComparison.OrdinalIgnoreCase))
+    {
+        var bootstrapOptions = new DbContextOptionsBuilder<Hawaso.Data.ApplicationDbContext>()
+            .UseSqlServer(connectionString)
+            .Options;
+
+        await using var bootstrapContext = new Hawaso.Data.ApplicationDbContext(bootstrapOptions);
+        await bootstrapContext.Database.EnsureCreatedAsync();
+    }
+}
 
 builder.Services.Configure<StripeSettings>(builder.Configuration.GetSection("Stripe"));
 
