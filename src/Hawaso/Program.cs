@@ -341,7 +341,6 @@ builder.Services.AddScoped<IFileStorageService, Azunt.Web.Components.Pages.Files
 
 #region NoteManagement
 builder.Services.AddDependencyInjectionContainerForNoteApp(connectionString, Azunt.Models.Enums.RepositoryMode.EfCore);
-builder.Services.AddTransient<Azunt.NoteManagement.NoteDbContextFactory>();
 builder.Services.AddScoped<Azunt.NoteManagement.INoteStorageService, NoOpNoteStorageService>();
 #endregion
 

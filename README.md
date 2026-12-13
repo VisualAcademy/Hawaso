@@ -12,16 +12,16 @@ https://www.hawaso.com 사이트에서 실행 데모를 볼 수 있습니다.
 `C# 교과서 마스터하기` 강좌와 `ASP.NET Core Fundamentals` 과정을 선수 학습으로 알고 있다고 가정하고 강의가 진행됩니다.
 
 
-## Blazor Server with ASP.NET Core 10.0 
+## Blazor Server with ASP.NET Core 11.0 
 
-Hawaso 솔루션은 ASP.NET Core 10.0 버전과 Blazor Server 10.0을 하나의 프로젝트로 관리합니다.
+Hawaso 솔루션은 ASP.NET Core 11.0 버전과 Blazor Server 11.0을 하나의 프로젝트로 관리합니다.
 
 Visual Studio 2026를 사용하여 개발을 추천합니다. 
 
 
-## Blazor Server 10.0 전체 강의 소스
+## Blazor Server 11.0 전체 강의 소스
 
-박용준 강사가 진행하는 Blazor Server 10.0(이전 버전 포함) 강의의 전체 소스는 현재 리포지토리에 들어 있습니다. 
+박용준 강사가 진행하는 Blazor Server 11.0(이전 버전 포함) 강의의 전체 소스는 현재 리포지토리에 들어 있습니다. 
 
 
 ## Hawaso 솔루션에서 참조하는 NuGet 패키지 소스들
