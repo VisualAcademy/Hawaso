@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using System;
 
-namespace Hawaso.Web.Components.Pages.VendorPages.Models
+namespace Hawaso.Components.Pages.VendorPages.Models
 {
     public class VendorPermanentDeleteDbContextFactory : IDbContextFactory<VendorPermanentDeleteDbContext>
     {

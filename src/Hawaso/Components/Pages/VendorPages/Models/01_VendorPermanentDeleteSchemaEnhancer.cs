@@ -1,6 +1,6 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 
-namespace Hawaso.Web.Components.Pages.VendorPages.Models
+namespace Hawaso.Components.Pages.VendorPages.Models
 {
     public class VendorPermanentDeleteSchemaEnhancer
     {

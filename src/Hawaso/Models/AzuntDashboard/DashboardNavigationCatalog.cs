@@ -93,6 +93,13 @@ public static class DashboardNavigationCatalog
             ])
         ], Group: "HAWASO · CORE"),
         new("hawaso-counter", "Counter", "dashboard", "/Counter", Group: "HAWASO · CORE"),
+        new("hawaso-web-demos", "Blazor & API Demos", "docs", "/Weather", [
+            new("demo-weather", "Weather", "monitoring", "/Weather"),
+            new("demo-form", "Blazor Form", "docs", "/BlazorForm"),
+            new("demo-auth", "Auth Required", "identity", "/Auth"),
+            new("demo-articles", "Articles", "docs", "/Articles"),
+            new("demo-todo", "Employee To Do", "docs", "/Employees/ToDo")
+        ], Group: "HAWASO · CORE"),
         new("hawaso-customers", "Customers", "users", "/Customers", Group: "HAWASO · CORE"),
         new("hawaso-landing", "Landing", "home", "/Home", Group: "HAWASO · CORE"),
         new("hawaso-sale", "DotNetSale", "products", "/Products", [
@@ -109,6 +116,8 @@ public static class DashboardNavigationCatalog
         ], Group: "HAWASO · ADMINISTRATIONS"),
         new("hawaso-admin", "Admin", "settings", "/Departments", [
             new("admin-departments", "Departments", "resources", "/Departments"),
+            new("admin-divisions-local", "Divisions (EF Core)", "resources", "/Divisions"),
+            new("admin-divisions-package", "Division Manager (NuGet)", "resources", "/DivisionManager"),
             new("admin-manufacturers", "Manufacturers", "resources", "/Manufacturers"),
             new("admin-notices", "Notices", "docs", "/Notices"),
             new("admin-uploads", "Uploads", "storage", "/Uploads"),

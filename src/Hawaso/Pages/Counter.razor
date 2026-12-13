@@ -1,10 +1,18 @@
-﻿@page "/counter"
+@page "/counter"
+@using Microsoft.FluentUI.AspNetCore.Components
 
 <h1>Counter</h1>
 
 <p>Current count: @currentCount</p>
 
 <button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+
+<FluentCard>
+    <h2>Hello World!</h2>
+    <FluentButton Appearance="ButtonAppearance.Primary" IconStart="@(new Icons.Regular.Size16.Globe())">
+        Click Me
+    </FluentButton>
+</FluentCard>
 
 @code {
     private int currentCount = 0;

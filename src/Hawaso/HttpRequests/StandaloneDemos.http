@@ -1,0 +1,19 @@
+@Host = https://localhost:5001
+
+GET {{Host}}/weatherforecast
+###
+GET {{Host}}/api/Events
+###
+GET {{Host}}/api/Events/1
+###
+GET {{Host}}/api/VendorBroadcastMessage
+###
+GET {{Host}}/api/VendorBroadcastMessage/1234
+###
+GET {{Host}}/health
+###
+GET {{Host}}/alive
+###
+GET {{Host}}/openapi/v1.json
+###
+GET {{Host}}/api/ImageConversion/not-found.png

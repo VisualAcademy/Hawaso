@@ -1,4 +1,4 @@
-﻿namespace Hawaso.Web.Components.Pages.VendorPages.Models
+namespace Hawaso.Components.Pages.VendorPages.Models
 {
     public interface IUserServicePermanentDelete
     {

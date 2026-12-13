@@ -1,6 +1,7 @@
-﻿using Azunt.AttachmentManagement;
+using Azunt.AttachmentManagement;
 using Azunt.BundleManagement;
 using Azunt.EmployeeManagement;
+using Azunt.DivisionManagement;
 using Azunt.Endpoints;
 using Azunt.FileManagement;
 using Azunt.Infrastructures;
@@ -38,7 +39,7 @@ using Hawaso.Models.Notes;
 using Hawaso.Services;
 using Hawaso.Services.Interfaces;
 using Hawaso.Settings;
-using Hawaso.Web.Components.Pages.VendorPages.Models;
+using Hawaso.Components.Pages.VendorPages.Models;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -132,6 +133,7 @@ services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
     options.SignIn.RequireConfirmedEmail = false;
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
+.AddDefaultUI()
 .AddDefaultTokenProviders();
 
 services.Configure<IdentityOptions>(options =>
@@ -184,6 +186,8 @@ services.ConfigureApplicationCookie(options =>
 services.AddTransient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, Hawaso.Areas.Identity.Services.EmailSender>();
 
 services.AddControllersWithViews();
+services.AddOpenApi();
+services.AddHealthChecks().AddCheck("self", () => Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult.Healthy(), tags: ["live"]);
 services.AddRazorPages();
 services.AddServerSideBlazor()
     .AddCircuitOptions(options => { options.DetailedErrors = true; });
@@ -206,6 +210,12 @@ builder.Services.AddScoped<ApplicantUploadService>();
 services.AddScoped<AuthenticationStateProvider, RevalidatingIdentityAuthenticationStateProvider<ApplicationUser>>();
 services.AddDatabaseDeveloperPageExceptionFilter();
 services.AddSingleton<WeatherForecastService>();
+
+// Division examples moved from Hawaso.Web (local EF Core and NuGet versions).
+Hawaso.Components.Pages.DivisionPages.Models.DivisionServicesRegistrationExtensions
+    .AddHawasoDivisionTeachingRepository(services, connectionString!);
+services.AddDependencyInjectionContainerForDivisionApp(connectionString!, RepositoryMode.EfCore);
+services.AddTransient<Azunt.DivisionManagement.DivisionDbContextFactory>();
 
 services.Configure<DotNetNoteSettings>(Configuration.GetSection("DotNetNoteSettings"));
 
@@ -526,6 +536,15 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+app.MapControllers();
+app.MapStandaloneDemoEndpoints();
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Hawaso API"));
+    app.MapStandaloneDevelopmentHealth();
+}
+
 app.MapBlazorHub();
 app.MapFallbackToPage("/_Host");
 app.MapRazorPages();
@@ -537,6 +556,15 @@ bool initializeDatabase = config.GetValue<bool>("Database:InitializeOnStartup");
 if (initializeDatabase)
 {
     DatabaseInitializer.Initialize(app.Services);
+    try
+    {
+        new Hawaso.Infrastructures.Divisions.DivisionTableEnsurer(connectionString!).EnsureDivisionsTableExists();
+        app.Logger.LogInformation("Divisions table ensured (master DB).");
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogError(ex, "Divisions schema initialization failed.");
+    }
 }
 else
 {

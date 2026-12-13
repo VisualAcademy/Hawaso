@@ -1,6 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
-namespace Hawaso.Web.Components.Pages.VendorPages.Models
+namespace Hawaso.Components.Pages.VendorPages.Models
 {
     public class VendorPermanentDelete
     {

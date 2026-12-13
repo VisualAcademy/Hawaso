@@ -1,6 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
-namespace Hawaso.Web.Components.Pages.VendorPages.Models
+namespace Hawaso.Components.Pages.VendorPages.Models
 {
     public class VendorRepositoryPermanentDelete : IVendorRepositoryPermanentDelete
     {
