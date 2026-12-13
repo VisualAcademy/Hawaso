@@ -386,7 +386,12 @@ var columnOptions = new ColumnOptions
 
 // 2. Serilog 로거 구성
 Serilog.Log.Logger = new LoggerConfiguration()
-    .MinimumLevel.Debug()
+    .MinimumLevel.Information()
+    .MinimumLevel.Override(
+        "Microsoft", Serilog.Events.LogEventLevel.Warning)
+    .MinimumLevel.Override(
+        "Microsoft.Hosting.Lifetime",
+        Serilog.Events.LogEventLevel.Information)
     .WriteTo.Console()
     .WriteTo.MSSqlServer(
         connectionString: builder.Configuration.GetConnectionString("DefaultConnection"),
