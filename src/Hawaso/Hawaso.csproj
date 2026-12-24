@@ -11,7 +11,7 @@
     <ItemGroup>
         <PackageReference Include="Azunt.AttachmentManagement" Version="1.0.1" />
         <PackageReference Include="Azunt.BundleManagement" Version="1.1.0" />
-        <PackageReference Include="Azunt.InstructionManagement" Version="1.0.0" />
+        <PackageReference Include="Azunt.InstructionManagement" Version="1.0.1" />
         <PackageReference Include="Microsoft.Playwright" Version="1.66.1" />
         <PackageReference Include="NuGet.Packaging" Version="8.0.1" />
         <PackageReference Include="NuGet.Protocol" Version="8.0.1" />
