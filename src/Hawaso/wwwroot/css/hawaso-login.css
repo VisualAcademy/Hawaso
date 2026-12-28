@@ -1,0 +1,192 @@
+/* 로그인 화면에서 긴 계정명과 상단 메뉴가 겹치지 않도록 합니다. */
+@media (min-width: 961px) {
+    .az-header-shell .az-top-link { gap: 2px; padding-inline: clamp(3px, 2vw - 16px, 8px); }
+    .az-header-shell .az-account-link { max-width: clamp(90px, 20vw - 108px, 160px); }
+    .az-header-shell .az-account-avatar { flex-shrink: 0; }
+}
+
+.az-public-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#az-public-main {
+    flex: 1;
+    display: grid;
+    background: #f3f7fc;
+}
+
+.hawaso-login {
+    display: grid;
+    place-items: center;
+    padding: clamp(36px, 6vh, 72px) 24px;
+    color: var(--az-ink);
+    word-break: keep-all;
+    letter-spacing: -.02em;
+}
+
+.login-panel {
+    width: min(100%, 920px);
+    display: grid;
+    grid-template-columns: 44% minmax(0, 1fr);
+    background: white;
+    border: 1px solid #dce5ef;
+    border-radius: 18px;
+    box-shadow: 0 16px 48px rgba(29, 62, 106, .09);
+    overflow: hidden;
+}
+
+.login-art {
+    background: #06264f url("../images/hawaso-login.webp") center / cover no-repeat;
+    padding-top: 64px;
+    text-align: center;
+}
+
+.login-art .az-brand { color: white; font-size: 30px; letter-spacing: -.04em; }
+.login-art .az-brand-mark { width: 38px; height: 38px; font-size: 25px; }
+
+.login-content {
+    padding: 48px clamp(36px, 5vw, 64px) 38px;
+    align-self: center;
+    font-size: 15px;
+}
+
+.login-content h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -.045em;
+}
+
+.login-content a { color: var(--az-blue); font-weight: 600; }
+.login-content :focus-visible { outline: 3px solid var(--az-blue); outline-offset: 3px; }
+.login-register { margin: 10px 0 30px; color: var(--az-muted); }
+.login-register a { margin-left: 5px; }
+
+.login-field + .login-field { margin-top: 6px; }
+.login-field label { margin: 0 0 8px; font-weight: 600; }
+.login-input { position: relative; }
+.login-input > svg {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+}
+
+.login-input .form-control {
+    height: 48px;
+    padding-inline: 44px 14px;
+    border: 1px solid #bfccdc;
+    border-radius: 8px;
+    background: white;
+    color: var(--az-ink);
+    font-size: 16px;
+}
+
+.login-input .form-control:focus {
+    outline: none;
+    border-color: var(--az-blue);
+    box-shadow: 0 0 0 3px rgba(0, 103, 184, .16);
+}
+
+.login-input input[autocomplete="current-password"] { padding-right: 48px; }
+.login-input input::-ms-reveal { display: none; }
+.login-reveal {
+    position: absolute;
+    inset: 2px 2px 2px auto;
+    width: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--az-muted);
+    cursor: pointer;
+}
+
+.login-reveal svg { width: 21px; height: 21px; }
+.login-reveal:hover { color: var(--az-blue); background: var(--az-soft); }
+.login-reveal[aria-pressed="false"] .login-eye-slash { display: none; }
+
+.login-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 0 0 20px;
+    font-size: 14px;
+}
+
+.login-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.login-options input { width: 17px; height: 17px; accent-color: var(--az-blue); }
+.login-options label, .login-content a { padding-block: 6px; }
+.login-content .az-button { font-size: 16px; border-radius: 8px; }
+.login-content .az-button-quiet:hover { border-color: var(--az-blue); color: var(--az-blue); }
+.login-content .az-button + .az-button { margin-top: 10px; }
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--az-muted);
+    font-size: 14px;
+    margin: 22px 0;
+}
+
+.login-divider::before, .login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--az-line);
+}
+
+.login-content #resend-confirmation {
+    display: block;
+    width: fit-content;
+    margin: 18px auto 0;
+    color: var(--az-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.login-content .validation-summary-valid { display: none; }
+.login-content .validation-summary-errors {
+    color: #a42030;
+    background: #fff3f3;
+    border: 1px solid #f4c6cc;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.login-content .validation-summary-errors ul { margin: 0; padding: 0; list-style: none; }
+.login-content .input-validation-error { border-color: #bd2437; }
+
+/* 오류가 사라질 때 아래 입력란과 버튼이 움직이지 않도록 한 줄을 확보합니다. */
+.login-field > [data-valmsg-for] {
+    display: block;
+    min-height: 24px;
+    padding-top: 4px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #ae1e30;
+}
+
+@media (max-width: 760px) {
+    .hawaso-login { padding: 32px 16px; }
+    .login-art { display: none; }
+    .login-panel { max-width: 460px; grid-template-columns: minmax(0, 1fr); }
+    .login-content { padding: 34px clamp(20px, 6vw, 36px) 26px; }
+    .login-content h1 { font-size: 28px; }
+    .login-register { margin-bottom: 24px; }
+}

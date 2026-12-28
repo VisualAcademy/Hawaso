@@ -44,15 +44,17 @@ namespace Hawaso.Areas.Identity.Pages.Account
 
         public class InputModel
         {
-            [Required]
-            [EmailAddress]
+            [Display(Name = "이메일")]
+            [Required(ErrorMessage = "이메일을 입력해 주세요.")]
+            [EmailAddress(ErrorMessage = "이메일 주소 형식을 확인해 주세요.")]
             public string Email { get; set; } = string.Empty;
 
-            [Required]
+            [Display(Name = "비밀번호")]
+            [Required(ErrorMessage = "비밀번호를 입력해 주세요.")]
             [DataType(DataType.Password)]
             public string Password { get; set; } = string.Empty;
 
-            [Display(Name = "Remember me?")]
+            [Display(Name = "로그인 상태 유지")]
             public bool RememberMe { get; set; }
         }
 
@@ -111,8 +113,7 @@ namespace Hawaso.Areas.Identity.Pages.Account
                     return RedirectToPage("./Lockout");
                 }
 
-                ModelState.AddModelError(string.Empty, "Invalid login attempt.");
-                return Page();
+                ModelState.AddModelError(string.Empty, "이메일 또는 비밀번호가 올바르지 않습니다.");
             }
 
             // If we got this far, something failed, redisplay form
