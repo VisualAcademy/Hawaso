@@ -1,100 +1,86 @@
-﻿<!-- Page Content -->
-<div class="container">
+﻿@{
+    ViewData["Title"] = "프로젝트 소개";
+}
 
-    <!-- Page Heading/Breadcrumbs -->
-    <h1 class="mt-4 mb-3">
-        About
-        <small>Subheading</small>
-    </h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/hawaso-about.css" asp-append-version="true" />
+}
 
-    <ol class="breadcrumb">
-        <li class="breadcrumb-item">
-            <a href="index.html">Home</a>
-        </li>
-        <li class="breadcrumb-item active">About</li>
-    </ol>
+<div class="hawaso-about">
+    <section class="about-hero" aria-labelledby="about-title">
+        <div class="az-shell-width">
+            <nav class="about-path" aria-label="현재 위치">
+                <a href="~/">홈</a>
+                <svg class="az-icon" aria-hidden="true"><use href="#az-i-chevron" /></svg>
+                <span aria-current="page">프로젝트 소개</span>
+            </nav>
 
-    <!-- Intro Content -->
-    <div class="row">
-        <div class="col-lg-6">
-            <img class="img-fluid rounded mb-4" src="http://placehold.it/750x450" alt="">
-        </div>
-        <div class="col-lg-6">
-            <h2>About Modern Business</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed voluptate nihil eum consectetur similique? Consectetur, quod, incidunt, harum nisi dolores delectus reprehenderit voluptatem perferendis dicta dolorem non blanditiis ex fugiat.</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Saepe, magni, aperiam vitae illum voluptatum aut sequi impedit non velit ab ea pariatur sint quidem corporis eveniet. Odit, temporibus reprehenderit dolorum!</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Et, consequuntur, modi mollitia corporis ipsa voluptate corrupti eum ratione ex ea praesentium quibusdam? Aut, in eum facere corrupti necessitatibus perspiciatis quis?</p>
-        </div>
-    </div>
-    <!-- /.row -->
-    <!-- Team Members -->
-    <h2>Our Team</h2>
-
-    <div class="row">
-        <div class="col-lg-4 mb-4">
-            <div class="card h-100 text-center">
-                <img class="card-img-top" src="http://placehold.it/750x450" alt="">
-                <div class="card-body">
-                    <h4 class="card-title">Team Member</h4>
-                    <h6 class="card-subtitle mb-2 text-muted">Position</h6>
-                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Possimus aut mollitia eum ipsum fugiat odio officiis odit.</p>
+            <div class="about-intro">
+                <div>
+                    <h1 id="about-title">About <span>Hawaso</span></h1>
+                    <p>
+                        하와소는 ASP.NET&nbsp;Core&nbsp;11과 Blazor&nbsp;Server로 회사 홈페이지와
+                        관리자 화면을 만드는 실습 프로젝트입니다.
+                        강의에서 다룬 예제를 직접 실행하고 소스 코드를 살펴보세요.
+                    </p>
+                    <div class="az-hero-actions">
+                        <a class="az-button az-button-primary az-button-large" href="https://github.com/VisualAcademy/Hawaso" target="_blank" rel="noopener noreferrer">
+                            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.32.66.07-.51.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.73c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.17 1.92.09 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.32c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" />
+                            </svg>
+                            <span>GitHub 소스 코드<span class="sr-only"> (새 창)</span></span>
+                        </a>
+                        <a class="az-button az-button-quiet az-button-large" href="https://youtube.com/c/VisualAcademy" target="_blank" rel="noopener noreferrer">
+                            <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">
+                                <rect width="22" height="16" rx="4" fill="#e62117" />
+                                <path d="M9 4.5 15 8l-6 3.5Z" fill="white" />
+                            </svg>
+                            <span>YouTube 강의<span class="sr-only"> (새 창)</span></span>
+                        </a>
+                    </div>
                 </div>
-                <div class="card-footer">
-                    <a href="#">name@example.com</a>
-                </div>
+                <img src="~/images/hawaso-about.webp" asp-append-version="true" width="1536" height="1024" alt="" />
             </div>
         </div>
-        <div class="col-lg-4 mb-4">
-            <div class="card h-100 text-center">
-                <img class="card-img-top" src="http://placehold.it/750x450" alt="">
-                <div class="card-body">
-                    <h4 class="card-title">Team Member</h4>
-                    <h6 class="card-subtitle mb-2 text-muted">Position</h6>
-                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Possimus aut mollitia eum ipsum fugiat odio officiis odit.</p>
-                </div>
-                <div class="card-footer">
-                    <a href="#">name@example.com</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-4 mb-4">
-            <div class="card h-100 text-center">
-                <img class="card-img-top" src="http://placehold.it/750x450" alt="">
-                <div class="card-body">
-                    <h4 class="card-title">Team Member</h4>
-                    <h6 class="card-subtitle mb-2 text-muted">Position</h6>
-                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Possimus aut mollitia eum ipsum fugiat odio officiis odit.</p>
-                </div>
-                <div class="card-footer">
-                    <a href="#">name@example.com</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- /.row -->
-    <!-- Our Customers -->
-    <h2>Our Customers</h2>
-    <div class="row">
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-    </div>
-    <!-- /.row -->
+    </section>
 
+    <section class="about-examples az-shell-width" aria-labelledby="examples-title">
+        <h2 id="examples-title">실습 예제 둘러보기</h2>
+        <div class="az-hawaso-card-grid">
+            <a class="az-hawaso-card" href="~/counter">
+                <span class="az-feature-icon">
+                    <svg class="az-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 9l4.5 12 2-5.5 5.5-2L9 9Zm7 7 5 5M4 4l2 2m4-4v3M2 10h3m9-4 2-2M4 16l2-2" />
+                    </svg>
+                </span>
+                <h3>Blazor 카운터</h3>
+                <p>버튼을 누를 때마다 숫자가 바뀌는 예제로 Blazor의 이벤트 처리를 살펴보세요.</p>
+                <svg class="az-icon about-arrow" aria-hidden="true"><use href="#az-i-arrow" /></svg>
+            </a>
+            <a class="az-hawaso-card" href="~/DotNetNote">
+                <span class="az-feature-icon about-board">
+                    <svg class="az-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2ZM8 8h8m-8 5h5" />
+                    </svg>
+                </span>
+                <h3>DotNetNote 게시판</h3>
+                <p>ASP.NET Core MVC로 만든 게시판에서 글을 검색하고 답글과 첨부 파일을 확인하세요.</p>
+                <svg class="az-icon about-arrow" aria-hidden="true"><use href="#az-i-arrow" /></svg>
+            </a>
+            <a class="az-hawaso-card" href="~/Dashboard">
+                <span class="az-feature-icon about-dashboard">
+                    <svg class="az-icon" aria-hidden="true"><use href="#az-i-grid" /></svg>
+                </span>
+                <h3>
+                    관리 대시보드
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <small>로그인 필요</small>
+                    }
+                </h3>
+                <p>대시보드 메뉴에서 고객과 상품을 관리하는 화면을 찾아보세요.</p>
+                <svg class="az-icon about-arrow" aria-hidden="true"><use href="#az-i-arrow" /></svg>
+            </a>
+        </div>
+    </section>
 </div>
-<!-- /.container -->

@@ -1,0 +1,161 @@
+.hawaso-about {
+    color: var(--az-ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    letter-spacing: -.02em;
+}
+
+.hawaso-about a:focus-visible {
+    outline: 3px solid var(--az-blue);
+    outline-offset: 4px;
+}
+
+/* 이 페이지에서 마지막 Hawaso 메뉴와 계정 버튼이 겹치지 않도록 여백을 조정합니다. */
+@media (min-width: 961px) {
+    .az-header-shell .az-top-link { gap: 2px; padding-inline: clamp(3px, 2vw - 16px, 8px); }
+    .az-header-shell .az-account-link { max-width: clamp(90px, 20vw - 108px, 160px); }
+    .az-header-shell .az-account-avatar { flex-shrink: 0; }
+}
+
+.about-hero {
+    background: radial-gradient(ellipse at 77% 50%, #dceeff, transparent 50%),
+                linear-gradient(110deg, #f9fcff, #eef6ff);
+    border-bottom: 1px solid #dce7f3;
+}
+
+.about-path {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 24px;
+    color: var(--az-muted);
+    font-size: 14px;
+}
+
+.about-path .az-icon {
+    width: 15px;
+    transform: rotate(-90deg);
+}
+
+.about-path a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    min-height: 32px;
+    margin: -5px -7px;
+}
+
+.about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 4%;
+    align-items: center;
+    padding-block: 12px 48px;
+}
+
+.about-intro h1 {
+    margin: 0;
+    font-size: clamp(44px, 5.6vw, 72px);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -.055em;
+}
+
+.about-intro h1 span { color: var(--az-blue); }
+
+.about-intro p {
+    margin: 22px 0 30px;
+    color: #485d78;
+    font-size: clamp(16px, 1.4vw, 18px);
+    line-height: 1.8;
+    text-wrap: pretty;
+}
+
+.about-intro img {
+    width: 100%;
+    height: auto;
+}
+
+.about-intro .az-button { transition-property: background-color, border-color, transform; }
+.about-intro .az-button-primary:hover { color: white; }
+.about-intro .az-button-quiet:hover { border-color: var(--az-blue); }
+.about-intro .az-button:hover, .about-examples a:hover { text-decoration: none; }
+
+.about-examples { padding-block: 54px 72px; }
+
+.about-examples h2 {
+    margin: 0 0 24px;
+    font-size: clamp(24px, 2.4vw, 30px);
+    font-weight: 700;
+    letter-spacing: -.045em;
+}
+
+.about-examples .az-hawaso-card {
+    position: relative;
+    color: #526987;
+    transition: border-color .18s, box-shadow .18s;
+}
+
+.about-examples .az-hawaso-card:is(:hover, :focus-visible) {
+    color: var(--az-blue);
+    border-color: #8ebce5;
+    box-shadow: 0 6px 20px rgba(22, 82, 140, .09);
+}
+
+.about-examples .az-feature-icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 6px;
+    border-radius: 12px;
+}
+
+.about-examples .az-icon { width: 23px; height: 23px; }
+.about-examples .about-board { color: #6746c4; background: #f1edff; }
+.about-examples .about-dashboard { color: #04786e; background: #e1f7f2; }
+.about-arrow { position: absolute; top: 36px; right: 24px; }
+
+.about-examples h3 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.035em;
+}
+
+.about-examples small {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 4px 7px;
+    margin-left: 4px;
+    border-radius: 5px;
+    color: #4e627e;
+    background: var(--az-soft);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.about-examples p {
+    color: #52647d;
+    font-size: 15px;
+    text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+    .about-intro { grid-template-columns: 1.2fr 1fr; padding-block: 38px; }
+    .about-intro .az-button { padding-inline: 14px; font-size: 14px; }
+    .about-examples .az-hawaso-card-grid { grid-template-columns: 1fr; gap: 14px; }
+    .about-examples .az-hawaso-card { min-height: 0; padding: 22px; gap: 10px; }
+    .about-examples .az-feature-icon { margin-bottom: 0; }
+    .about-arrow { top: 33px; right: 20px; }
+}
+
+@media (max-width: 760px) {
+    .hawaso-about .az-shell-width { width: calc(100% - 40px); }
+    .about-path { padding-top: 16px; font-size: 13px; }
+    .about-intro { grid-template-columns: 1fr; gap: 18px; padding-block: 30px 14px; }
+    .about-intro p { margin: 16px 0 22px; }
+    .about-intro img { max-width: 390px; justify-self: center; }
+    .about-intro .az-hero-actions { gap: 8px; }
+    .about-intro .az-button { flex: 1 0 auto; min-height: 46px; padding-inline: 8px; }
+    .about-examples { padding-block: 36px 48px; }
+    .about-examples h2 { margin-bottom: 18px; }
+    .about-examples h3 { font-size: 18px; }
+}
