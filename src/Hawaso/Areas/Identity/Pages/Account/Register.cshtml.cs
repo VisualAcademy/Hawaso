@@ -45,20 +45,21 @@ namespace Hawaso.Areas.Identity.Pages.Account
 
         public class InputModel
         {
-            [Required]
-            [EmailAddress]
-            [Display(Name = "Email")]
+            [Required(ErrorMessage = "이메일을 입력해 주세요.")]
+            [EmailAddress(ErrorMessage = "이메일 주소 형식을 확인해 주세요.")]
+            [Display(Name = "이메일")]
             public string Email { get; set; } = string.Empty;
 
-            [Required]
-            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+            [Required(ErrorMessage = "비밀번호를 입력해 주세요.")]
+            [StringLength(100, ErrorMessage = "비밀번호는 {2}~{1}자로 입력해 주세요.", MinimumLength = 6)]
             [DataType(DataType.Password)]
-            [Display(Name = "Password")]
+            [Display(Name = "비밀번호")]
             public string Password { get; set; } = string.Empty;
 
             [DataType(DataType.Password)]
-            [Display(Name = "Confirm password")]
-            [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+            [Display(Name = "비밀번호 확인")]
+            [Required(ErrorMessage = "비밀번호를 다시 입력해 주세요.")]
+            [Compare(nameof(Password), ErrorMessage = "비밀번호가 일치하지 않습니다.")]
             public string ConfirmPassword { get; set; } = string.Empty;
         }
 
@@ -71,6 +72,7 @@ namespace Hawaso.Areas.Identity.Pages.Account
         public async Task<IActionResult> OnPostAsync(string? returnUrl = null)
         {
             returnUrl ??= Url.Content("~/");
+            ReturnUrl = returnUrl;
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
             if (ModelState.IsValid)
@@ -114,7 +116,19 @@ namespace Hawaso.Areas.Identity.Pages.Account
 
                 foreach (var error in result.Errors)
                 {
-                    ModelState.AddModelError(string.Empty, error.Description);
+                    var message = error.Code switch
+                    {
+                        nameof(IdentityErrorDescriber.DuplicateUserName) or nameof(IdentityErrorDescriber.DuplicateEmail)
+                            => "이미 가입된 이메일입니다.",
+                        nameof(IdentityErrorDescriber.InvalidUserName) or nameof(IdentityErrorDescriber.InvalidEmail)
+                            => "사용할 수 없는 이메일 주소입니다.",
+                        nameof(IdentityErrorDescriber.PasswordRequiresDigit) => "비밀번호에 숫자를 포함해 주세요.",
+                        nameof(IdentityErrorDescriber.PasswordRequiresLower) => "비밀번호에 영문 소문자를 포함해 주세요.",
+                        nameof(IdentityErrorDescriber.PasswordRequiresUpper) => "비밀번호에 영문 대문자를 포함해 주세요.",
+                        nameof(IdentityErrorDescriber.PasswordRequiresNonAlphanumeric) => "비밀번호에 특수문자를 포함해 주세요.",
+                        _ => error.Description
+                    };
+                    ModelState.AddModelError(string.Empty, message);
                 }
             }
 

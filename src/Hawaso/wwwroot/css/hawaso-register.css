@@ -1,0 +1,37 @@
+#password-rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--az-muted);
+}
+
+#password-rules li {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+#password-rules li::before {
+    content: "";
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid #9baabd;
+}
+
+#password-rules .met { color: #087254; }
+#password-rules .met::before {
+    content: "✓";
+    background: #087254;
+    border-color: transparent;
+    color: white;
+    font: bold 11px/11px sans-serif;
+    text-align: center;
+}
+
+#registerForm .login-options { margin-bottom: 14px; }
+#registerForm .login-options[hidden] { display: none; }

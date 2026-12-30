@@ -1,93 +1,133 @@
 ﻿@page
 @model RegisterModel
-@using System.Linq
 
 @{
-    ViewData["Title"] = "Register";
-
-    var externalLogins = Model.ExternalLogins ?? Enumerable.Empty<Microsoft.AspNetCore.Authentication.AuthenticationScheme>();
-    var hasExternalLogins = externalLogins.Any();
+    ViewData["Title"] = "회원가입";
 }
 
-<!-- Page Content -->
-<div class="container mt-4 mb-3">
-    <h1>@ViewData["Title"]</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/hawaso-register.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/hawaso-login.css" asp-append-version="true" />
+}
 
-    <div class="row">
-        <div class="col-md-4">
-            <form asp-route-returnUrl="@Model.ReturnUrl" method="post">
-                <h4>Create a new account.</h4>
-                <hr />
-                <div asp-validation-summary="All" class="text-danger"></div>
-
-                <div class="form-group">
-                    <label asp-for="Input.Email"></label>
-                    <input asp-for="Input.Email" class="form-control" />
-                    <span asp-validation-for="Input.Email" class="text-danger"></span>
-                </div>
-
-                <div class="form-group">
-                    <label asp-for="Input.Password"></label>
-                    <input asp-for="Input.Password" class="form-control" />
-                    <span asp-validation-for="Input.Password" class="text-danger"></span>
-                </div>
-
-                <div class="form-group">
-                    <label asp-for="Input.ConfirmPassword"></label>
-                    <input asp-for="Input.ConfirmPassword" class="form-control" />
-                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-                </div>
-
-                <button type="submit" class="btn btn-primary">Register</button>
-            </form>
+<section class="hawaso-login" aria-labelledby="register-title">
+    <div class="login-panel">
+        <div class="login-art" aria-hidden="true">
+            <span class="az-brand"><span class="az-brand-mark">H</span>Hawaso</span>
         </div>
 
-        <div class="col-md-6 col-md-offset-2">
-            <section>
-                <h4>Use another service to register.</h4>
-                <hr />
+        <div class="login-content">
+            <h1 id="register-title">@ViewData["Title"]</h1>
+            <p class="login-register">
+                이미 계정이 있으신가요?
+                <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">로그인</a>
+            </p>
 
-                @if (!hasExternalLogins)
-                {
-                    <div>
-                        <p>
-                            There are no external authentication services configured.
-                            See
-                            <a href="https://go.microsoft.com/fwlink/?LinkID=532715">
-                                this article
-                            </a>
-                            for details on setting up this ASP.NET application to support logging in via external services.
-                        </p>
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+                <div class="login-field">
+                    <label asp-for="Input.Email"></label>
+                    <div class="login-input">
+                        <svg class="az-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="3" />
+                            <path d="m3 6 9 7 9-7" />
+                        </svg>
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username"
+                               inputmode="email" autocapitalize="none" spellcheck="false"
+                               placeholder="name@example.com" aria-describedby="email-error" />
                     </div>
-                }
-                else
-                {
-                    <form id="external-account"
-                          asp-page="./ExternalLogin"
-                          asp-route-returnUrl="@Model.ReturnUrl"
-                          method="post"
-                          class="form-horizontal">
-                        <div>
-                            <p>
-                                @foreach (var provider in externalLogins)
-                                {
-                                    <button type="submit"
-                                            class="btn btn-primary"
-                                            name="provider"
-                                            value="@provider.Name"
-                                            title="Log in using your @provider.DisplayName account">
-                                        @provider.DisplayName
-                                    </button>
-                                }
-                            </p>
-                        </div>
-                    </form>
-                }
-            </section>
+                    <span asp-validation-for="Input.Email" id="email-error" aria-live="polite"></span>
+                </div>
+
+                <div class="login-field">
+                    <label asp-for="Input.Password"></label>
+                    <div class="login-input">
+                        <svg class="az-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="4" y="10" width="16" height="11" rx="2" />
+                            <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2" />
+                        </svg>
+                        <input asp-for="Input.Password" class="form-control" autocomplete="new-password"
+                               placeholder="비밀번호 입력" aria-describedby="password-rules password-error" />
+                    </div>
+                    <ul id="password-rules" aria-label="비밀번호 조건">
+                        <li data-rule="length">6~100자</li>
+                        <li data-rule="upper">영문 대문자</li>
+                        <li data-rule="lower">영문 소문자</li>
+                        <li data-rule="number">숫자</li>
+                        <li data-rule="symbol">특수문자</li>
+                    </ul>
+                    <span asp-validation-for="Input.Password" id="password-error" aria-live="polite"></span>
+                </div>
+
+                <div class="login-field">
+                    <label asp-for="Input.ConfirmPassword"></label>
+                    <div class="login-input">
+                        <svg class="az-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="4" y="10" width="16" height="11" rx="2" />
+                            <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2" />
+                        </svg>
+                        <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password"
+                               placeholder="비밀번호 다시 입력" aria-describedby="confirm-error" />
+                    </div>
+                    <span asp-validation-for="Input.ConfirmPassword" id="confirm-error" aria-live="polite"></span>
+                </div>
+
+                <div class="login-options" hidden>
+                    <label><input type="checkbox" id="show-passwords" /> 비밀번호 표시</label>
+                </div>
+
+                <button type="submit" class="az-button az-button-primary az-button-large az-button-full">회원가입</button>
+            </form>
+
+            @if (Model.ExternalLogins is { Count: > 0 })
+            {
+                <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                    <span class="login-divider">또는</span>
+                    @foreach (var provider in Model.ExternalLogins)
+                    {
+                        <button type="submit" class="az-button az-button-quiet az-button-large az-button-full"
+                                name="provider" value="@provider.Name">
+                            @(provider.DisplayName ?? provider.Name) 계정으로 가입
+                        </button>
+                    }
+                </form>
+            }
         </div>
     </div>
-</div>
-<!-- /.container -->
+</section>
+
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const form = document.getElementById('registerForm');
+            const passwords = form.querySelectorAll('[autocomplete="new-password"]');
+            const toggle = document.getElementById('show-passwords');
+            const rules = {
+                length: value => value.length >= 6 && value.length <= 100,
+                upper: value => /[A-Z]/.test(value),
+                lower: value => /[a-z]/.test(value),
+                number: value => /[0-9]/.test(value),
+                symbol: value => /[^a-zA-Z0-9]/.test(value)
+            };
+
+            function updateRules() {
+                const value = passwords[0].value;
+                for (const item of form.querySelectorAll('[data-rule]')) {
+                    item.classList.toggle('met', rules[item.dataset.rule](value));
+                }
+            }
+
+            form.querySelector('.login-options').hidden = false;
+            toggle.addEventListener('change', () => {
+                for (const input of passwords) {
+                    input.type = toggle.checked ? 'text' : 'password';
+                }
+            });
+            passwords[0].addEventListener('input', updateRules);
+            window.addEventListener('pageshow', updateRules);
+            updateRules();
+        })();
+    </script>
 }
