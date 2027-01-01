@@ -1,0 +1,101 @@
+.note-page {
+    background: var(--az-soft);
+    color: var(--az-ink);
+    padding: 28px 16px 56px;
+    overflow-wrap: anywhere;
+}
+
+.note-reader { max-width: 940px; margin: auto; }
+.note-back, .note-file, .note-meta, .note-actions, .note-signin {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.note-back { width: fit-content; padding: 8px 0; margin-bottom: 12px; font-weight: 600; }
+.note-panel {
+    padding: clamp(20px, 4vw, 40px);
+    border-radius: 16px;
+    background: white;
+    border: 1px solid var(--az-line);
+    box-shadow: 0 5px 18px rgba(19, 43, 78, .04);
+}
+
+.note-heading { border-bottom: 1px solid var(--az-line); padding-bottom: 22px; }
+.note-kicker, .note-comments h2 span { color: var(--az-blue); font-size: 14px; font-weight: 700; }
+.note-heading h1 {
+    margin: 10px 0 16px;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    word-break: keep-all;
+}
+
+.note-meta, .note-signin, .note-empty {
+    flex-wrap: wrap;
+    color: var(--az-muted);
+    font-size: 14px;
+}
+
+.note-meta { gap: 6px 16px; }
+.note-meta strong { color: var(--az-ink); font-size: 15px; }
+.note-meta details, .note-meta > a { margin-left: auto; }
+.note-meta details[open] { width: 100%; margin-top: 6px; }
+.note-meta summary { cursor: pointer; }
+.note-meta details div { display: grid; gap: 4px; padding-top: 8px; }
+.note-meta details a, .note-back:hover { color: var(--az-blue); text-decoration: underline; }
+
+.note-file {
+    padding: 12px 16px;
+    margin-top: 20px;
+    background: var(--az-soft);
+    color: var(--az-blue-dark);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.note-file svg { flex: none; }
+.note-file:hover span { text-decoration: underline; }
+.note-file small { color: var(--az-muted); margin-left: auto; white-space: nowrap; }
+.note-content { padding: 30px 0; min-height: 180px; line-height: 1.85; overflow-x: auto; }
+.note-content :is(img, video, iframe) { max-width: 100%; }
+.note-content :is(img, video) { height: auto; }
+.note-content pre { padding: 16px; background: var(--az-soft); border-radius: 8px; }
+.note-content a { color: var(--az-blue); text-decoration: underline; }
+.note-actions { flex-wrap: wrap; border-top: 1px solid var(--az-line); padding-top: 22px; }
+.note-actions > :first-child { margin-right: auto; }
+.note-page .az-button { min-height: 44px; font-size: 15px; border-radius: 8px; }
+.note-page .az-button-primary { color: white; }
+.note-page .az-button-quiet:hover { background: var(--az-soft); }
+.note-page .note-remove, .note-comment a:hover { color: #b32438; }
+.note-page :focus-visible { outline: 3px solid var(--az-blue); outline-offset: 3px; }
+
+.note-comments { margin-top: 20px; }
+.note-comments h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.note-comments h2 span { font-size: inherit; }
+.note-comment { padding: 20px 0; }
+.note-comment + .note-comment { border-top: 1px solid var(--az-line); }
+.note-comment p { margin: 8px 0 0; white-space: pre-wrap; line-height: 1.7; }
+.note-empty { margin: 16px 0 22px; }
+.note-signin, .note-form { background: var(--az-soft); padding: 18px; border-radius: 10px; }
+.note-signin { justify-content: space-between; }
+.note-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.note-form label { font-size: 14px; font-weight: 600; margin: 0; }
+.note-form label:last-of-type { grid-column: 1 / -1; }
+.note-form .form-control { margin-top: 6px; min-height: 44px; font-size: 16px; border-radius: 7px; }
+.note-form button { grid-column: 1 / -1; justify-self: end; }
+
+@media (max-width: 600px) {
+    .note-page { padding: 12px 10px 28px; }
+    .note-panel { padding: 18px 16px; }
+    .note-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .note-actions > :first-child { margin: 0; }
+    .note-actions > :first-child:nth-last-child(5) { grid-column: 1 / -1; }
+    .note-meta details { width: 100%; }
+    .note-form { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+    .note-form button, .note-signin a { width: 100%; }
+    .note-signin { justify-content: center; text-align: center; word-break: keep-all; }
+    .note-file { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+    .note-file small { grid-column: 2; margin: 0; }
+}

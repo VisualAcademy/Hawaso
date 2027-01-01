@@ -1,4 +1,4 @@
-﻿@using Hawaso.Settings
+@using Hawaso.Settings
 @model Note
 @inject Microsoft.Extensions.Options.IOptions<DotNetNoteSettings> option
 
@@ -19,163 +19,78 @@
     // 직접 캐스팅 대신 안전한 형 변환을 사용합니다.
     var commentViewModel =
         ViewBag.CommentListAndId as NoteCommentViewModel;
+    ViewData["Title"] = Model.Title;
 }
 
-<div class="container">
+@section Styles {
+    <link rel="stylesheet" href="~/css/hawaso-note-details.css" asp-append-version="true" />
+}
 
-    <h2 style="text-align:center;">게시판</h2>
+<div class="note-page">
+    <div class="note-reader">
+        <a class="note-back" asp-action="Index">
+            <svg class="az-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+            게시글 목록
+        </a>
 
-    <span style="color: #ff0000">
-        글 보기 - 현재 글에 대해서 수정 및 삭제를 할 수 있습니다.
-    </span>
+        <article class="note-panel" aria-labelledby="note-title">
+            <header class="note-heading">
+                <div class="note-kicker">@(Model.Category == "Notice" ? "공지사항" : "게시판") · @(Model.Id)번 글</div>
+                <h1 id="note-title">@Model.Title</h1>
+                <div class="note-meta">
+                    <strong>@Model.Name</strong>
+                    <time datetime="@Model.PostDate.ToString("s")">@Model.PostDate.ToString("yyyy.MM.dd HH:mm")</time>
+                    <span>조회 @Model.ReadCount.ToString("N0")</span>
+                    <details>
+                        <summary>작성자 정보</summary>
+                        <div>
+                            @if (!string.IsNullOrWhiteSpace(Model.Email))
+                            {
+                                <a href="mailto:@Model.Email">@Model.Email</a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.Homepage))
+                            {
+                                <a href="@Model.Homepage" target="_blank" rel="noopener noreferrer">@Model.Homepage</a>
+                            }
+                            <span>IP 주소 @Model.PostIp</span>
+                        </div>
+                    </details>
+                </div>
+            </header>
 
-    <hr />
+            @if (Model.FileName?.Length > 1)
+            {
+                <a class="note-file" asp-action="BoardDown" asp-route-id="@Model.Id">
+                    <svg class="az-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+                    </svg>
+                    <span>@Model.FileName</span>
+                    <small>다운로드 @Model.DownCount.ToString("N0")회</small>
+                </a>
+            }
 
-    <table style="width: 700px; margin-left: auto; margin-right: auto;">
-        <tbody>
-            <tr style="color: white; background-color: #46698c;">
-                <td style="width: 80px; text-align: right; height: 35px;">
-                    <b style="font-size: 18px">제 목</b> :
-                </td>
-                <td colspan="3">
-                    <span style="font-weight: bold; font-size: 18px;">
-                        @Model.Title
-                    </span>
-                </td>
-            </tr>
+            <div class="note-content">
+                @Html.Raw(ViewBag.ImageDown)
+                @Html.Raw(ViewBag.Content)
+            </div>
 
-            <tr style="background-color: #efefef;">
-                <td class="text-right">
-                    번 호 :
-                </td>
-                <td>
-                    <span>@Model.Id</span>
-                </td>
-                <td class="text-right">
-                    E-mail :
-                </td>
-                <td>
-                    @if (!string.IsNullOrWhiteSpace(Model.Email))
-                    {
-                        <a href="mailto:@Model.Email">@Model.Email</a>
-                    }
-                </td>
-            </tr>
+            <nav class="note-actions" aria-label="게시글 메뉴">
+                <a asp-action="Index" class="az-button az-button-quiet">목록</a>
+                @if (canPin)
+                {
+                    <a asp-action="Pinned" asp-route-id="@Model.Id" class="az-button az-button-outline">공지로 올리기</a>
+                }
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="az-button az-button-quiet">수정</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="az-button az-button-quiet note-remove">삭제</a>
+                <a asp-action="Reply" asp-route-id="@Model.Id" class="az-button az-button-primary">답변</a>
+            </nav>
+        </article>
 
-            <tr style="background-color: #efefef;">
-                <td class="text-right">
-                    이 름 :
-                </td>
-                <td>
-                    <span>@Model.Name</span>
-                </td>
-                <td class="text-right">
-                    Homepage :
-                </td>
-                <td>
-                    @if (!string.IsNullOrWhiteSpace(Model.Homepage))
-                    {
-                        <a href="@Model.Homepage"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            @Model.Homepage
-                        </a>
-                    }
-                </td>
-            </tr>
-
-            <tr style="background-color: #efefef;">
-                <td class="text-right">
-                    작성일 :
-                </td>
-                <td>
-                    <span>@Model.PostDate</span>
-                </td>
-                <td class="text-right">
-                    IP 주소 :
-                </td>
-                <td>
-                    <span>@Model.PostIp</span>
-                </td>
-            </tr>
-
-            <tr style="background-color: #efefef;">
-                <td class="text-right">
-                    조회수 :
-                </td>
-                <td>
-                    <span>@Model.ReadCount</span>
-                </td>
-                <td class="text-right">
-                    파일 :
-                </td>
-                <td>
-                    @Html.Raw(ViewBag.FileName)
-                </td>
-            </tr>
-
-            <tr>
-                <td colspan="4"
-                    style="padding: 10px; height: 100px; vertical-align: top;">
-                    @Html.Raw(ViewBag.ImageDown)
-                    @Html.Raw(ViewBag.Content)
-                </td>
-            </tr>
-
-            <tr>
-                <td colspan="4">
-                    <hr />
-                </td>
-            </tr>
-
-            <tr>
-                <td colspan="4">
-                    @* 댓글 목록과 댓글 작성 컨트롤 *@
-                    @if (commentViewModel is not null)
-                    {
-                        <partial name="~/Views/DotNetNote/Widgets/_BoardCommentControl.cshtml"
-                                 model="commentViewModel" />
-                    }
-                </td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div style="text-align: center;">
-        @if (canPin)
+        @if (commentViewModel is not null)
         {
-            <a asp-action="Pinned"
-               asp-route-id="@Model.Id"
-               class="btn btn-danger">
-                공지로 올리기
-            </a>
+            <partial name="~/Views/DotNetNote/Widgets/_BoardCommentControl.cshtml" model="commentViewModel" />
         }
-
-        <a asp-action="Delete"
-           asp-route-id="@Model.Id"
-           class="btn btn-default">
-            삭제
-        </a>
-
-        <a asp-action="Edit"
-           asp-route-id="@Model.Id"
-           class="btn btn-default">
-            수정
-        </a>
-
-        <a asp-action="Reply"
-           asp-route-id="@Model.Id"
-           class="btn btn-default">
-            답변
-        </a>
-
-        <a asp-action="Index"
-           class="btn btn-default">
-            리스트
-        </a>
     </div>
-
-    <br />
 </div>
 
 @section Scripts {
