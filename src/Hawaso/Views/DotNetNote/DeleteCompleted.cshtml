@@ -1,7 +1,44 @@
-﻿@{ 
-    Layout = null;
+@{
+    bool deleted = TempData.Peek("Message") as string == "데이터가 삭제되었습니다.";
+    if (deleted)
+    {
+        // 목록에서 같은 삭제 알림을 다시 표시하지 않습니다.
+        TempData.Remove("Message");
+    }
+    ViewData["Title"] = deleted ? "게시글 삭제 완료" : "게시글 삭제 안내";
 }
-<script>
-    window.alert("삭제되었습니다.");
-    window.location.href = "/DotNetNote/Index";
-</script>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/hawaso-note-delete.css" asp-append-version="true" />
+}
+
+<section class="note-delete" aria-labelledby="result-title">
+    <div class="delete-card text-center">
+        <svg width="64" height="64" viewBox="0 0 64 64" class="mb-3" aria-hidden="true">
+            @if (deleted)
+            {
+                <circle cx="32" cy="32" r="32" fill="#e2f7ef" />
+                <path d="m18 32 9 9 19-19" fill="none" stroke="#08795c" stroke-width="4"
+                      stroke-linecap="round" stroke-linejoin="round" />
+            }
+            else
+            {
+                <circle cx="32" cy="32" r="32" fill="#eaf3ff" />
+                <circle cx="32" cy="21" r="2.5" fill="var(--az-blue)" />
+                <path d="M32 30v14" stroke="var(--az-blue)" stroke-width="4" stroke-linecap="round" />
+            }
+        </svg>
+        <h1 id="result-title">@(deleted ? "게시글을 삭제했습니다" : "게시글 삭제 안내")</h1>
+        @if (!deleted)
+        {
+            <p>삭제 결과는 게시글 목록에서 확인해 주세요.</p>
+        }
+        <a asp-action="Index" class="az-button az-button-primary az-button-full text-white mt-4">
+            게시글 목록으로
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+            </svg>
+        </a>
+    </div>
+</section>
